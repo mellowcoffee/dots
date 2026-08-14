@@ -10,6 +10,7 @@
   ],
 
   "modules-right": [
+    "custom/dnd",
     "network",
     "bluetooth",
     "pulseaudio",
@@ -19,12 +20,18 @@
     "clock#time"
   ],
 
+  "custom/dnd": {
+      "exec": "~/.config/waybar/dnd_status.sh",
+      "signal": 8,
+      "on-click": "dunstctl set-paused toggle && pkill -RTMIN+8 waybar"
+  },
+
   "hyprland/workspaces": {
     "format": "{name}",
     "format-icons": {
       "active": "●",
       "default": "●"
-    },
+    }
   },
 
   "clock#date": {

@@ -6,4 +6,4 @@ require("config.autocmds")
 require("config.lazy")
 require("config.theme")
 
-require("config.statusline")
+require("config.statusline").setup()

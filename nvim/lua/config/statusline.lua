@@ -1,44 +1,84 @@
 local M = {}
 
-local mode_labels = {
-  n = "NOR", i = "INS", v = "SEL", V = "SEL", ["\22"] = "SEL",
-  c = "NOR", R = "INS", t = "INS", s = "SEL", S = "SEL",
+M.path_budget = 40
+
+local MODES = setmetatable({
+  n = "NOR",
+  i = "INS",
+  v = "VIS",
+  V = "V-L",
+  [""] = "V-B",
+  s = "SEL",
+  S = "S-L",
+  ["\19"] = "S-B",
+  R = "REP",
+  c = "CMD",
+  r = "PMT",
+  ["!"] = "SH",
+  t = "TER",
+}, { __index = function() return "???" end })
+
+local FLAGS = {
+  { function() return vim.bo.modified end, "+" },
+  { function() return vim.bo.readonly or not vim.bo.modifiable end, "-" },
 }
 
-local function mode()
-  return mode_labels[vim.api.nvim_get_mode().mode] or "NOR"
+local function escape(s)
+  return (s:gsub("%%", "%%%%"))
 end
 
-local function filename()
-  local name = vim.fn.expand("%:t")
-  if name == "" then name = "[scratch]" end
-  local flags = (vim.bo.modified and " [+]" or "") .. (vim.bo.readonly and " [RO]" or "")
-  return name .. flags
+local function segment_mode()
+  return MODES[vim.api.nvim_get_mode().mode:sub(1, 1)] .. "  "
 end
 
-local function diagnostics()
-  local sev = vim.diagnostic.severity
-  local parts = {}
-  for _, l in ipairs({ { sev.ERROR, "E" }, { sev.WARN, "W" }, { sev.INFO, "I" }, { sev.HINT, "H" } }) do
-    local n = #vim.diagnostic.get(0, { severity = l[1] })
-    if n > 0 then parts[#parts + 1] = l[2] .. n end
-  end
-  return table.concat(parts, " ")
+local function segment_name()
+  local f = vim.fn.expand("%:.")
+  if f == "" then return "[scratch]" end
+  if #f > M.path_budget then f = vim.fn.pathshorten(f) end
+  return escape(f)
 end
 
-local function fileinfo()
-  local enc = vim.bo.fileencoding ~= "" and vim.bo.fileencoding or vim.o.encoding
-  local ft = vim.bo.filetype ~= "" and vim.bo.filetype or "text"
-  return enc .. "  " .. ft
+local function segment_flags()
+  local out = vim.tbl_map(
+    function(spec) return spec[1]() and spec[2] or "" end,
+    FLAGS
+  )
+  local s = table.concat(out)
+  return s == "" and "" or " [" .. s .. "]"
 end
 
 function M.render()
   return table.concat({
-    " ", mode(), "  ", filename(), "  ", diagnostics(),
+    " ",
+    -- segment_mode(),
+    segment_name(),
+    segment_flags(),
     "%=",
-    fileinfo(), "  ", "%l:%c", "  ", "%P", " ",
+    "%l:%c",
+    "  ",
+    "%p%%",
+    " ",
   })
 end
 
--- _G.statusline = M
--- vim.o.statusline = "%!v:lua.statusline.render()"
+local function transparent()
+  local hl = { bg = "NONE", ctermbg = "NONE" }
+  vim.api.nvim_set_hl(0, "StatusLine", hl)
+  vim.api.nvim_set_hl(0, "StatusLineNC", vim.tbl_extend("force", hl, { fg = "#585858" }))
+end
+
+function M.setup(opts)
+  for k, v in pairs(opts or {}) do M[k] = v end
+
+  vim.opt.statusline = "%!v:lua.require'config.statusline'.render()"
+  vim.opt.laststatus = 3
+  vim.opt.ruler = false
+
+  transparent()
+  vim.api.nvim_create_autocmd("ColorScheme", {
+    group = vim.api.nvim_create_augroup("StatuslineTransparent", { clear = true }),
+    callback = transparent,
+  })
+end
+
+return M

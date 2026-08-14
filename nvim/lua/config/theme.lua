@@ -1,7 +1,5 @@
--- Colorscheme variables (must be set before :colorscheme)
-
 -- Gruvbox Material
-vim.g.gruvbox_material_foreground = "mix"
+vim.g.gruvbox_material_foreground = "material"
 vim.g.gruvbox_material_background = "hard"
 vim.g.gruvbox_material_ui_contrast = "high"
 vim.g.gruvbox_material_enable_italic = 1
@@ -36,9 +34,23 @@ require("cendre").setup {
     italic_virtual_text = true
 }
 
+-- Gruvbox
+vim.api.nvim_create_autocmd("ColorScheme", {
+  pattern = "gruvbox",
+  group = vim.api.nvim_create_augroup("gruvbox-overrides", { clear = true }),
+  callback = function()
+    local hls = { "Type", "Structure", "DiagnosticWarn", "@variable.builtin", "@constant.builtin", "@function.builtin", "@type", "@type.builtin", "@string", "@comment", "@tag" }
+    for _, v in ipairs(hls) do
+      local hl = vim.api.nvim_get_hl(0, { name = v, link = false })
+      hl.italic = true
+      vim.api.nvim_set_hl(0, v, hl)
+    end
+  end,
+})
+
 -- Active colorscheme
 vim.schedule(function()
-  vim.cmd("colorscheme kanso")
+  vim.cmd("colorscheme gruvbox")
 end)
 
 -- Transparency toggle

@@ -91,12 +91,15 @@ hl.config({
         kb_options = "",
         kb_rules = "",
         follow_mouse = 1,
-        sensitivity = 0,
-        repeat_delay = 500,
-        repeat_rate = 40,
+        repeat_delay = 350,
+        repeat_rate = 50,
         touchpad = {
             natural_scroll = true,
+            drag_lock = true,
+            clickfinger_behavior = true,
         },
+        accel_profile = "adaptive",
+        sensitivity = 0.1,
     },
 })
 
