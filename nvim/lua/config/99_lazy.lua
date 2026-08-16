@@ -1,3 +1,8 @@
+-- ┌───────────┐
+-- │ lazy.nvim │
+-- └───────────┘
+-- Plugins are loaded here
+
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -20,3 +25,5 @@ require("lazy").setup({
   install = { colorscheme = { "habamax" } },
   checker = { enabled = true },
 })
+
+pcall(vim.cmd.colorscheme, vim.g.colorscheme)

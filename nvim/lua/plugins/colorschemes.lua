@@ -1,14 +1,24 @@
 return {
-  { "Aejkatappaja/cendre" },
+  {
+    "Aejkatappaja/cendre",
+    opts = {
+      background = "hard",
+      italic_virtual_text = true
+    }
+  },
   { "Aejkatappaja/sora" },
-  { "ayu-theme/ayu-vim" },
+  {
+    "ayu-theme/ayu-vim",
+    config = function()
+     vim.g.ayucolor = "mirage"
+    end
+  },
   { "blazkowolf/gruber-darker.nvim" },
   { "casedami/neomodern.nvim" },
   { "catppuccin/nvim" },
   { "datsfilipe/vesper.nvim" },
   {
     "ellisonleao/gruvbox.nvim",
-    priority = 1000,
     config = true,
     opts = {
       bold = false,
@@ -37,9 +47,38 @@ return {
   { "ramojus/mellifluous.nvim" },
   { "rebelot/kanagawa.nvim" },
   { "rose-pine/neovim", name = "rose-pine" },
-  { "sainnhe/everforest" },
-  { "sainnhe/gruvbox-material" },
-  { "sainnhe/sonokai" },
+  {
+    "sainnhe/everforest",
+    config = function()
+      vim.g.everforest_background = "hard"
+      vim.g.everforest_enable_italic = 1
+      vim.g.everforest_colors_override = { bg0 = { "#21272b", "234" } }
+    end
+  },
+  {
+    "sainnhe/gruvbox-material",
+    config = function()
+      vim.g.gruvbox_material_foreground = "material"
+      vim.g.gruvbox_material_background = "hard"
+      vim.g.gruvbox_material_ui_contrast = "high"
+      vim.g.gruvbox_material_enable_italic = 1
+      vim.g.gruvbox_material_enable_bold = 0
+      vim.g.gruvbox_material_float_style = "blend"
+      vim.g.gruvbox_material_statusline_style = "original"
+      vim.g.gruvbox_material_cursor = "auto"
+      vim.g.gruvbox_material_visual = "blue background"
+      vim.g.gruvbox_material_diagnostic_virtual_text = "highlighted"
+      vim.g.gruvbox_material_diagnostic_text_highlight = 1
+      vim.g.gruvbox_material_diagnostic_line_highlight = 1
+    end
+  },
+  {
+    "sainnhe/sonokai",
+    config = function()
+      vim.g.sonokai_style = "espresso"
+      vim.g.sonokai_enable_italic = 1
+    end
+  },
   { "savq/melange-nvim" },
   { "vague-theme/vague.nvim" },
   { "vv9k/bogster" },
@@ -53,11 +92,6 @@ return {
   {
     "zenbones-theme/zenbones.nvim",
     dependencies = "rktjmp/lush.nvim",
-    priority = 1000,
   },
-  {
-    dir = "~/dev/lua/ferra.nvim",
-    lazy = false,
-    priority = 1000,
-  }
+  { dir = "~/dev/lua/ferra.nvim" }
 }

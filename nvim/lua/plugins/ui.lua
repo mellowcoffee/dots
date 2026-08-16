@@ -9,21 +9,21 @@ return {
     },
 
     -- Keybinding hints
-    {
-        "folke/which-key.nvim",
-        event = "VimEnter",
-        opts = {
-            preset = "helix",
-            win = { border = "single" },
-        },
-        keys = {
-            {
-                "<leader>?",
-                function() require("which-key").show({ global = false }) end,
-                desc = "Buffer Local Keymaps (which-key)",
-            },
-        },
-    },
+    -- {
+    --     "folke/which-key.nvim",
+    --     event = "VimEnter",
+    --     opts = {
+    --         preset = "helix",
+    --         win = { border = "single" },
+    --     },
+    --     keys = {
+    --         {
+    --             "<leader>?",
+    --             function() require("which-key").show({ global = false }) end,
+    --             desc = "Buffer Local Keymaps (which-key)",
+    --         },
+    --     },
+    -- },
 
     -- Sync terminal background with editor
     {

@@ -7,9 +7,10 @@ return {
     opts = {
       modes = { char = { enabled = false } },
     },
-    keys = {
-      { "<leader>s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
-    },
+    config = function(_, opts)
+      vim.keymap.set({ "n", "x", "o" }, "<leader>s", function() require("flash").jump() end, { desc = "Flash" })
+      require("flash").setup(opts)
+    end
   },
 
   -- File explorer
@@ -18,6 +19,7 @@ return {
     lazy = false,
     dependencies = { { "nvim-mini/mini.icons", opts = {} } },
     opts = {
+      cmd = "Oil",
       default_file_explorer = true,
       skip_confirm_for_simple_edits = true,
       constrain_cursor = "name",
@@ -28,5 +30,9 @@ return {
       keymaps_help = { border = "single" },
       view_options = { show_hidden = true },
     },
+    config = function(_, opts)
+      vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open Oil" })
+      require("oil").setup(opts)
+    end
   },
 }
