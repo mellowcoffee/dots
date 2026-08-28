@@ -1,11 +1,29 @@
 [flavor]
-dark = "gruvbox-dark"
-[icon]
-append_dirs = [
-    { name = "downloads", text = "󰉍", fg = "#03a9f4" },
-    { name = "documents", text = "󱧶", fg = "#03a9f4" },
-    { name = "images", text = "󰉏", fg = "#03a9f4" },
-    { name = "music", text = "󱍙", fg = "#03a9f4" },
-    { name = "public", text = "󱞊", fg = "#03a9f4" },
-    { name = "videos", text = "󱧺", fg = "#03a9f4" },
-]
+dark = "gruvbox-material"
+
+[mgr]
+border_symbol = " "
+
+# [icon]
+# append_dirs = [
+#     { name = "downloads", text = "󰉍", fg = "#03a9f4" },
+#     { name = "documents", text = "󱧶", fg = "#03a9f4" },
+#     { name = "images", text = "󰉏", fg = "#03a9f4" },
+#     { name = "music", text = "󱍙", fg = "#03a9f4" },
+#     { name = "public", text = "󱞊", fg = "#03a9f4" },
+#     { name = "videos", text = "󱧺", fg = "#03a9f4" },
+# ]
+
+[indicator]
+padding = { open = "█", close = "█" }
+parent  = { reversed = true }
+current = { reversed = true }
+preview = { reversed = true }
+
+[status]
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+[tabs]
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }

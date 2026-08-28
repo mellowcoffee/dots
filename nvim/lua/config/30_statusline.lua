@@ -60,17 +60,17 @@ function M.render()
   })
 end
 
-local function transparent()
-  vim.api.nvim_set_hl(0, "StatusLine", { bg = "NONE", ctermbg = "NONE" })
-end
+-- local function transparent()
+--   vim.api.nvim_set_hl(0, "StatusLine", { bg = "NONE", ctermbg = "NONE" })
+-- end
 
 _G.__statusline_render = M.render
-vim.opt.statusline = "%!v:lua.__statusline_render()"
+-- vim.opt.statusline = "%!v:lua.__statusline_render()"
 
-transparent()
-vim.api.nvim_create_autocmd("ColorScheme", {
-  group = vim.api.nvim_create_augroup("StatuslineTransparent", { clear = true }),
-  callback = transparent,
-})
+-- transparent()
+-- vim.api.nvim_create_autocmd("ColorScheme", {
+--   group = vim.api.nvim_create_augroup("StatuslineTransparent", { clear = true }),
+--   callback = transparent,
+-- })
 
 return M

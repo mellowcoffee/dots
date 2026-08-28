@@ -22,6 +22,7 @@ return {
     config = true,
     opts = {
       bold = false,
+      transparent_mode = false,
       contrast = "hard",
       italic = {
         strings = true,
@@ -80,6 +81,7 @@ return {
     end
   },
   { "savq/melange-nvim" },
+  { "thesimonho/kanagawa-paper.nvim" },
   { "vague-theme/vague.nvim" },
   { "vv9k/bogster" },
   {

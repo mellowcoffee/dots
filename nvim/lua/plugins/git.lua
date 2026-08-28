@@ -1,9 +1,9 @@
 return {
-  {
-    "lewis6991/gitsigns.nvim",
-    opts = {
-      signcolumn = false,
-      numhl = true,
-    },
-  },
+  -- {
+  --   "lewis6991/gitsigns.nvim",
+  --   opts = {
+  --     signcolumn = false,
+  --     numhl = true,
+  --   },
+  -- },
 }

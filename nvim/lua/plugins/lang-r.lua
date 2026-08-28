@@ -1,7 +1,7 @@
 return {
   {
     "R-nvim/R.nvim",
-    lazy = false,
+    ft = "r",
     opts = {
       -- R_app = "radian",
       R_app = "R",
