@@ -11,24 +11,24 @@ tab_size = 4
 
 [opener]
 edit = [
-  { run = 'nvim "$@"', block = true, desc = "Neovim" },
+  { run = 'nvim "%s"', block = true, desc = "Neovim" },
 ]
 web = [
-  { run = 'firefox "$@"', detach = true, desc = "Firefox" },
+  { run = 'firefox "%s"', detach = true, desc = "Firefox" },
 ]
 pdf = [
-  { run = 'zathura "$@"', orphan = true, desc = "Zathura" },
-  { run = 'firefox "$@"', detach = true, desc = "Firefox" },
+  { run = 'zathura %s', orphan = true, desc = "Zathura" },
+  { run = 'firefox "%s"', orphan = true, desc = "Firefox" },
 ]
 media = [
-  { run = 'mpv "$@"', orphan = true, desc = "MPV" },
-  { run = 'vlc "$@"', detach = true, desc = "VLC" },
+  { run = 'mpv "%s"', orphan = true, desc = "MPV" },
+  { run = 'vlc "%s"', detach = true, desc = "VLC" },
 ]
 image = [
-    { run = 'imv "$@"', orphan = true, desc = "imv" }
+    { run = 'imv "%s"', orphan = true, desc = "imv" }
 ]
 xdgopen = [
-  { run = 'xdg-open "$1"', desc = "xdg-open" }, 
+  { run = 'xdg-open "%s1"', desc = "xdg-open" }, 
 ]
 [open]
 prepend_rules = [

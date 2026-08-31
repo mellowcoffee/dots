@@ -3,7 +3,7 @@
 -- └─────────┘
 
 -- Set the colorscheme global, which is applied in `99_lazy.lua`
-vim.g.colorscheme = "gruvbox"
+vim.g.colorscheme = "gruvbox-material"
 
 -- Leader key ========================================================
 vim.g.mapleader = " "       -- Set the leader key to <space>
