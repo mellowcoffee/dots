@@ -35,6 +35,16 @@ autocmd("ColorScheme", {
   end,
 })
 
+autocmd("FileType", {
+  pattern = "tmux",
+  callback = function(ev)
+    vim.schedule(function()
+      vim.treesitter.stop(ev.buf)
+      vim.bo[ev.buf].syntax = "tmux"
+    end)
+  end,
+})
+
 -- Per-colorscheme overrides =========================================
 
 -- Gruvbox

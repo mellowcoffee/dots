@@ -11,7 +11,13 @@ return {
 
       local pick = require("mini.pick")
       local extra = require("mini.extra")
-      pick.setup()
+      pick.setup({
+        window = {
+          config = {
+            border = "single"
+          }
+        }
+      })
       extra.setup()
 
       local function colorschemes()
