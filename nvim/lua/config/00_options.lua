@@ -3,7 +3,7 @@
 -- └─────────┘
 
 -- Set the colorscheme global, which is applied in `99_lazy.lua`
-vim.g.colorscheme = "gruvbox-material"
+vim.g.colorscheme = "kanso-mist"
 
 -- Leader key ========================================================
 vim.g.mapleader = " "       -- Set the leader key to <space>
@@ -57,3 +57,6 @@ vim.opt.listchars = { -- List of whitespace characters
   precedes = "‹",
   nbsp = "␣",
 }
+
+-- Language specifics =================================================
+vim.g.python3_host_prog = vim.fn.expand("~/.local/share/nvim/molten-venv/bin/python")

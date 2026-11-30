@@ -2,7 +2,7 @@ return {
   {
     "Aejkatappaja/cendre",
     opts = {
-      background = "hard",
+      background = "medium",
       italic_virtual_text = true
     }
   },
@@ -23,7 +23,7 @@ return {
     opts = {
       bold = false,
       transparent_mode = false,
-      contrast = "hard",
+      contrast = "",
       italic = {
         strings = true,
         emphasis = false,
@@ -51,7 +51,7 @@ return {
   {
     "sainnhe/everforest",
     config = function()
-      vim.g.everforest_background = "hard"
+      vim.g.everforest_background = "soft"
       vim.g.everforest_enable_italic = 1
       vim.g.everforest_colors_override = { bg0 = { "#21272b", "234" } }
     end
@@ -59,8 +59,8 @@ return {
   {
     "sainnhe/gruvbox-material",
     config = function()
-      vim.g.gruvbox_material_foreground = "material"
-      vim.g.gruvbox_material_background = "hard"
+      vim.g.gruvbox_material_foreground = "mix"
+      vim.g.gruvbox_material_background = "medium"
       vim.g.gruvbox_material_ui_contrast = "high"
       vim.g.gruvbox_material_enable_italic = 1
       vim.g.gruvbox_material_enable_bold = 0
@@ -94,6 +94,10 @@ return {
   {
     "zenbones-theme/zenbones.nvim",
     dependencies = "rktjmp/lush.nvim",
+  },
+  {
+    "phha/zenburn.nvim",
+    opts = {}
   },
   { dir = "~/dev/lua/ferra.nvim" }
 }

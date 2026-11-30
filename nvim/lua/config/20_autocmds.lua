@@ -61,3 +61,17 @@ autocmd("ColorScheme", {
     end
   end,
 })
+
+-- autocmd("ColorScheme", {
+--   pattern = "cendre",
+--   group = vim.api.nvim_create_augroup("cendre-overrides", { clear = true }),
+--   callback = function()
+--     local hls = { "Type", "Structure", "DiagnosticWarn", "@variable.builtin", "@constant.builtin", "@function.builtin",
+--       "@type", "@type.builtin", "@string", "@comment", "@tag" }
+--     for _, v in ipairs(hls) do
+--       local hl = vim.api.nvim_get_hl(0, { name = v, link = false })
+--       hl.italic = true
+--       vim.api.nvim_set_hl(0, v, hl)
+--     end
+--   end,
+-- })

@@ -1,4 +1,6 @@
 ### COLORS ###
+
+# set default-bg "rgba(20, 20, 20, 1)"
 set default-bg "rgba(0, 0, 0, 0)"
 set recolor-lightcolor "rgba(0, 0, 0, 0)"
 set recolor-darkcolor "rgba(255, 255, 255, 1)"
@@ -18,6 +20,7 @@ set recolor-keephue
 set recolor true
 
 ### OPTIONS ###
+
 # set statusbar-home-tilde true
 # set statusbar-basename true
 set statusbar-page-percent true
@@ -26,7 +29,35 @@ set guioptions none
 set synctex true
 set selection-clipboard clipboard
 
-set scroll-step 15
+set scroll-step 60
+set scroll-full-overlap 0.08
+set scroll-page-aware   true
 
 set render-loading true
 set page-cache-size 15
+
+### INPUTS ###
+
+unmap <scroll_up>
+unmap <scroll_up>
+unmap <scroll_up>
+unmap <scroll_up>
+unmap <scroll_up>
+map <scroll_up>    scroll up
+map <scroll_down>  scroll down
+map <scroll_left>  scroll left
+map <scroll_right> scroll right
+
+unmap [fullscreen] <scroll_up>
+unmap [fullscreen] <scroll_up>
+unmap [fullscreen] <scroll_up>
+unmap [fullscreen] <scroll_up>
+unmap [fullscreen] <scroll_up>
+map [fullscreen] <scroll_up>    scroll up
+map [fullscreen] <scroll_down>  scroll down
+map [fullscreen] <scroll_left>  scroll left
+map [fullscreen] <scroll_right> scroll right
+
+# Animated j/k
+map j scroll smooth-down
+map k scroll smooth-up

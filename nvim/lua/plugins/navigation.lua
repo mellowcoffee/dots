@@ -3,7 +3,7 @@ return {
   -- Label-based motion
   {
     "folke/flash.nvim",
-    event = "BufReadPost",
+    -- event = "BufReadPost",
     opts = {
       modes = { char = { enabled = false } },
     },

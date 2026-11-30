@@ -92,6 +92,7 @@ return {
       require("mini.clue").setup({
         triggers = {
           { mode = { 'n', 'x' }, keys = '<Leader>' },
+          { mode = { 'n', 'x' }, keys = '<Localleader>' },
           { mode = 'n', keys = '[' },
           { mode = 'n', keys = ']' },
           { mode = 'i', keys = '<C-x>' },

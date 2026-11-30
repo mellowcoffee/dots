@@ -45,11 +45,13 @@ hl.config({
         shadow = { enabled = false, },
         blur = {
             enabled = true,
-            size = 3,
-            passes = 2,
+            size = 2,
+            passes = 3,
             vibrancy = 0.1696,
             brightness = 0.7,
             noise = 0.06,
+            ignore_opacity = true,
+            new_optimizations = true,
         },
     },
     animations = {
@@ -184,6 +186,9 @@ hl.bind("SUPER + comma", hl.dsp.exec_cmd("rofi -show emoji"))
 
 hl.layer_rule({ name = "blur-rofi",   match = { namespace = "rofi" },   blur = true })
 hl.layer_rule({ name = "blur-waybar", match = { namespace = "waybar" }, blur = true })
+
+-- Zathura recolor blur fix
+hl.env("GDK_WAYLAND_DISABLE","ext_background_effect_manager_v1")
 
 hl.window_rule({
     name = "suppress-maximize",
